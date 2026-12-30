@@ -67,6 +67,10 @@ public final class DateHelper {
         return date.format(formatter);
     }
 
+    public static LocalDateTime parseDate(String date) {
+        return LocalDateTime.parse(date, formatter);
+    }
+
     public static Duration getHowOld(Train train) {
         return Duration.between(
                 train.getRegistrationDate(),

@@ -15,7 +15,7 @@ public class MenuUtil {
         switch (input) {
             case "1": printDepotAll(); return;
             case "2": addTrainToDepot(); return;
-            case "3": removeTrainFromdepot(); return;
+            case "3": removeTrainFromDepot(); return;
             case "4": exit = false; return;
             default: illegalCommandResponse(input);
         }
@@ -51,10 +51,13 @@ public class MenuUtil {
 
     private static void printDepotAll() {
         printDepotDetail();
-        printDepotContent();
+        if (!Depot.getInstance().getTrains().isEmpty())
+            printDepotContent();
+        else
+            System.out.println("Nessuno!\n");
     }
 
-    private static boolean askUserConfirm(String message) {
+    public static boolean askUserConfirm(String message) {
         System.out.printf("%s\n",message);
         String answer = "";
         while (!answer.equalsIgnoreCase("N") && !answer.equalsIgnoreCase("S")) {
@@ -63,7 +66,7 @@ public class MenuUtil {
         }
         return switch (answer) {
             case "S", "s" -> true;
-            case "N", "nS" -> false;
+            case "N", "n" -> false;
             default -> throw new RuntimeException("Received input from user that is deemed neither 'yes' nor 'no'");
         };
     }
@@ -94,7 +97,11 @@ public class MenuUtil {
             Depot.getInstance().addTrain(new Train(registrationNumber,model,registrationDate));
     }
 
-    private static void removeTrainFromdepot() {
+    private static void removeTrainFromDepot() {
+        if (Depot.getInstance().getTrains().isEmpty()) {
+            System.out.println("Il deposito è vuoto! Cosa pensi di rottamare?");
+            return;
+        }
         System.out.println("Quale treno vuoi rimuovere?");
         printDepotContent();
         Optional<Train> trainToRemove = Optional.empty();
